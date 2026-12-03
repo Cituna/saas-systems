@@ -1,0 +1,21 @@
+{
+  "name": "short-video-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Remotion template for the short-video pipeline: one vertical composition, Short, driven by a storyboard.",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@remotion/cli": "4.0.507",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.507"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

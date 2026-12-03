@@ -1,0 +1,17 @@
+{
+  "name": "seo-check-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Polite crawler and eight per-page SEO checks for the seo-check Claude Code skill.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "test": "node --test test/rules.test.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0"
+  }
+}

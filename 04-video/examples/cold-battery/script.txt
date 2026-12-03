@@ -1,0 +1,6 @@
+Your phone said forty percent, then it died in the cold.
+Cold slows the chemical reaction that makes a battery's power.
+So when your phone asks for power, the voltage drops.
+At minus eighteen Celsius, a typical battery gives only half its charge.
+Warm the phone, and its battery life comes back.
+Your forty percent was real, just too cold to use.

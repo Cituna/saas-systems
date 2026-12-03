@@ -1,0 +1,9 @@
+{
+  "_what": "Pixels at the edge of a 1080x1920 frame that Reels, TikTok and Shorts cover with their own buttons and captions. Keep text and faces out of them.",
+  "_provenance": "A starting mask, not a platform guarantee. To tune it, screenshot a post on your phone with the app's buttons showing and measure the bands.",
+  "top": 180,
+  "bottom": 320,
+  "left": 90,
+  "right": 180,
+  "captionTop": 1270
+}

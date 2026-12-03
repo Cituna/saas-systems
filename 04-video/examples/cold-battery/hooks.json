@@ -1,0 +1,32 @@
+{
+  "topic": "why your phone battery dies faster in the cold",
+  "hooks": [
+    {
+      "id": 1,
+      "line": "Your phone said forty percent, then it died in the cold.",
+      "stake": "personal",
+      "open_loop_by_3s": "yes",
+      "open_question": "how can a phone with forty percent left just die?",
+      "first_noun_familiar": "yes",
+      "frame_0": "a phone lock screen showing 40 percent, snow falling around it"
+    },
+    {
+      "id": 2,
+      "line": "Your phone battery is not broken, so why does it die every winter?",
+      "stake": "personal",
+      "open_loop_by_3s": "yes",
+      "open_question": "what winter does to a battery that is not broken",
+      "first_noun_familiar": "yes",
+      "frame_0": "a battery icon draining fast against a snowy background"
+    },
+    {
+      "id": 3,
+      "line": "Take your phone out in the snow and watch the battery number fall.",
+      "stake": "personal",
+      "open_loop_by_3s": "yes",
+      "open_question": "why the number falls, and whether the charge is really gone",
+      "first_noun_familiar": "yes",
+      "frame_0": "a phone in the snow, its battery number already dropping"
+    }
+  ]
+}

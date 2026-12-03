@@ -1,0 +1,131 @@
+{
+ "_source": "PostWharf describe_networks, read 2026-12-04. Limits change: the skill reads describe_networks live before scheduling.",
+ "networks": {
+  "tiktok": {
+   "text_limit": 2200,
+   "images": 35,
+   "videos": 1,
+   "mix": false,
+   "post_types": [
+    "feed",
+    "carousel"
+   ],
+   "needs_media": true,
+   "first_comment": false
+  },
+  "instagram": {
+   "text_limit": 2200,
+   "images": 10,
+   "videos": 10,
+   "mix": true,
+   "post_types": [
+    "feed",
+    "reel",
+    "story",
+    "carousel"
+   ],
+   "needs_media": true,
+   "first_comment": true
+  },
+  "facebook": {
+   "text_limit": 63206,
+   "images": 10,
+   "videos": 1,
+   "mix": false,
+   "post_types": [
+    "feed",
+    "reel",
+    "story",
+    "carousel"
+   ],
+   "needs_media": false,
+   "first_comment": true
+  },
+  "youtube": {
+   "text_limit": 5000,
+   "images": 0,
+   "videos": 1,
+   "mix": false,
+   "post_types": [
+    "feed",
+    "short",
+    "long_form"
+   ],
+   "needs_media": true,
+   "first_comment": false,
+   "title_limit": 100
+  },
+  "x": {
+   "text_limit": 280,
+   "images": 4,
+   "videos": 1,
+   "mix": false,
+   "post_types": [
+    "feed",
+    "long_form"
+   ],
+   "needs_media": false,
+   "first_comment": true
+  },
+  "pinterest": {
+   "text_limit": 500,
+   "images": 1,
+   "videos": 1,
+   "mix": false,
+   "post_types": [
+    "feed"
+   ],
+   "needs_media": true,
+   "first_comment": false,
+   "title_limit": 100
+  },
+  "linkedin": {
+   "text_limit": 3000,
+   "images": 20,
+   "videos": 1,
+   "mix": false,
+   "post_types": [
+    "feed",
+    "carousel",
+    "long_form"
+   ],
+   "needs_media": false,
+   "first_comment": false
+  },
+  "threads": {
+   "text_limit": 500,
+   "images": 20,
+   "videos": 20,
+   "mix": true,
+   "post_types": [
+    "feed",
+    "carousel"
+   ],
+   "needs_media": false,
+   "first_comment": true
+  },
+  "bluesky": {
+   "text_limit": 300,
+   "images": 4,
+   "videos": 0,
+   "mix": false,
+   "post_types": [
+    "feed"
+   ],
+   "needs_media": false,
+   "first_comment": true
+  },
+  "telegram": {
+   "text_limit": 4096,
+   "text_limit_with_file": 1024,
+   "images": 10,
+   "videos": 10,
+   "mix": true,
+   "post_types": [
+    "feed"
+   ],
+   "needs_media": false,
+   "first_comment": false
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "one-box-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A free one-box checker page: one input, an answer in seconds, the signup right after it.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}

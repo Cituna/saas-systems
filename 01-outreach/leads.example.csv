@@ -1,0 +1,4 @@
+email,first_name,company,website,line,source
+maya@bakery.example.com,Maya,Harbor Bakery,https://bakery.example.com,I saw you added a Saturday sourdough subscription with pickup at the harbor stall.,https://bakery.example.com/subscribe
+leo@plumbing.example.net,Leo,Pine Hill Plumbing,https://plumbing.example.net,Your new page on fixing frozen pipes explains the shut-off valve better than most guides I have read.,https://plumbing.example.net/frozen-pipes
+hello@dental.example.org,,Brightside Dental,https://dental.example.org,I noticed you now offer evening appointments on Thursdays for people who work days.,https://dental.example.org/hours

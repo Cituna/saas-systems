@@ -1,0 +1,13 @@
+{
+ "posts": [
+  {
+   "publish_at": "2020-01-01T09:00",
+   "versions": {
+    "x": "This one runs long on purpose so the checker refuses it. It keeps going past the limit with filler words that add nothing at all, which is exactly what a tired writer does at the end of a long day when the post has to go out, and it does not stop until it is well past two hundred and eighty characters.",
+    "instagram": "A caption with no picture or video attached.",
+    "bluesky": "Same text \u2014 twice.",
+    "threads": "Same text \u2014 twice."
+   }
+  }
+ ]
+}

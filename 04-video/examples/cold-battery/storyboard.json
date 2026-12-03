@@ -1,0 +1,111 @@
+{
+  "style": {
+    "accent": "#FFD84D",
+    "captions": "karaoke"
+  },
+  "opening": {
+    "frame_0": "a phone lock screen showing 40 percent, snow falling around it",
+    "on_screen_0_1s": "real-footage-of-the-thing",
+    "opening": "everyday-object-or-situation",
+    "first_answer_by_s": 4,
+    "ending": "story-beat",
+    "ending_line": "Your forty percent was real, just too cold to use.",
+    "value": "mechanism",
+    "value_line": "why a cold phone dies with charge left, and that warming it brings the charge back",
+    "comment_trigger": "asks_viewer",
+    "comment_line": "What is the coldest place your phone has died on you?",
+    "follow_promise": "one everyday thing your phone does, explained in 20 seconds"
+  },
+  "caption": "Your phone did not lie about that 40 percent. What is the coldest place your phone has died on you?",
+  "scenes": [
+    {
+      "line": "Your phone said forty percent, then it died in the cold.",
+      "visual": {
+        "kind": "ui",
+        "screen": "lock",
+        "battery": 40,
+        "off_at_word": "died"
+      },
+      "fx": "push",
+      "bg": "cold"
+    },
+    {
+      "line": "Cold slows the chemical reaction that makes a battery's power.",
+      "visual": {
+        "kind": "list",
+        "title": "Inside the battery",
+        "items": [
+          {
+            "text": "Cold",
+            "icon": "❄️",
+            "at_word": "cold"
+          },
+          {
+            "text": "Slower reaction",
+            "icon": "🐢",
+            "at_word": "chemical"
+          },
+          {
+            "text": "Less power",
+            "icon": "🔋",
+            "at_word": "power"
+          }
+        ]
+      },
+      "fx": "punch",
+      "bg": "cold"
+    },
+    {
+      "line": "So when your phone asks for power, the voltage drops.",
+      "visual": {
+        "kind": "object",
+        "name": "battery",
+        "from": 40,
+        "to": 6,
+        "at_word": "drops",
+        "label": "Voltage drops"
+      },
+      "fx": "shake",
+      "fx_word": "drops",
+      "bg": "danger"
+    },
+    {
+      "line": "At minus eighteen Celsius, a typical battery gives only half its charge.",
+      "visual": {
+        "kind": "number",
+        "from": 100,
+        "to": 50,
+        "suffix": "%",
+        "at_word": "half",
+        "label": "of its charge at -18°C"
+      },
+      "fx": "snap",
+      "fx_word": "half",
+      "bg": "cold"
+    },
+    {
+      "line": "Warm the phone, and its battery life comes back.",
+      "visual": {
+        "kind": "object",
+        "name": "thermometer",
+        "from": 8,
+        "to": 80,
+        "at_word": "warm",
+        "label": "Warm it up"
+      },
+      "fx": "pullout",
+      "bg": "warm"
+    },
+    {
+      "line": "Your forty percent was real, just too cold to use.",
+      "visual": {
+        "kind": "ui",
+        "screen": "lock",
+        "battery": 40,
+        "label": "It was there all along"
+      },
+      "fx": "punch",
+      "bg": "warm"
+    }
+  ]
+}

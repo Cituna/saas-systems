@@ -1,0 +1,8 @@
+# Your working files: contacts, sends, replies and settings stay on your machine.
+outreach.toml
+campaign.toml
+outreach.db
+.outreach.lock
+replies.json
+leads.csv
+__pycache__/

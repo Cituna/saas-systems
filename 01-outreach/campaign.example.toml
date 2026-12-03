@@ -1,0 +1,33 @@
+# campaign.toml: the emails, one [[touch]] each. Touch 1 goes first; each later
+# touch waits wait_days after the one before, and only if they have not replied.
+#
+# {name}            a column from your leads CSV (email, first_name, company, line, ...)
+# {name|fallback}   the fallback when that column is blank for a contact
+# [[ ... ]]         an optional phrase, dropped whole when a column inside it is blank
+# {sender_name}     anything from [sender] in outreach.toml, with sender_ in front
+#
+# A follow-up with no subject replies in the same thread ("Re: ...").
+
+[[touch]]
+subject = "A free phone check for {company}"
+body = """
+Hi {first_name|there},
+
+I'm {sender_name}. I help small local businesses with their websites.
+
+{line}
+
+I would like to send you a short check of how {company}'s site works on a phone: what loads slowly and the two things I would fix first. It is free, and you can keep it either way.
+
+Would that be useful?
+"""
+
+[[touch]]
+wait_days = 4
+body = """
+Hi {first_name|there},
+
+Just checking this reached you. The phone check for {company} is still yours if you want it. No call needed.
+
+Should I send it over?
+"""

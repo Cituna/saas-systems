@@ -1,0 +1,14 @@
+# installed by install.sh
+render/node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# your own projects and everything the pipeline makes (voice, renders, frame strips)
+projects/
+*.mp4
+*.wav
+*.onnx
+voices-*.bin
+
+.DS_Store

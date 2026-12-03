@@ -1,0 +1,12 @@
+{
+  "product": "Your product",
+  "headline": "Can AI search engines read your website?",
+  "sub": "Type your site. In about ten seconds you see what ChatGPT, Claude, Perplexity and Google's AI can and cannot read, and how to fix it.",
+  "placeholder": "yourwebsite.com",
+  "button": "Check my site",
+  "cta": {
+    "text": "Want this checked every week, with what to fix first? Leave your email and we will send the full report.",
+    "button": "Send me the full report",
+    "url": ""
+  }
+}

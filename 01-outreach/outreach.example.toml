@@ -1,0 +1,47 @@
+# outreach.toml: copy of this file, made by `python3 outreach.py init`.
+# Passwords never go in this file. Set them in your shell instead:
+#   export SMTP_PASSWORD='...'
+#   export IMAP_PASSWORD='...'
+
+[sender]
+name = "Your Name"
+email = "you@example.com"          # a mailbox on your own domain
+company = "Example Studio"
+address = "1 Example Street, Example City"   # a postal address; CAN-SPAM asks for one
+# dkim_selector = "default"        # lets `doctor` check your DKIM key; your provider's docs name it
+# Added under every email. Placeholders work here too.
+signature = """
+{sender_name}
+{sender_company}, {sender_address}
+If you would rather not hear from me, reply "stop" and I will not write again."""
+
+[smtp]
+host = "smtp.example.com"
+port = 587                         # 587 with starttls, or 465 with ssl
+security = "starttls"              # "starttls", "ssl" ("none" only for a local test server)
+user = "you@example.com"
+
+[imap]
+host = "imap.example.com"
+port = 993
+security = "ssl"                   # "ssl" or "starttls"
+user = "you@example.com"
+folder = "INBOX"
+
+[schedule]
+timezone = "America/New_York"      # the timezone your contacts are in
+days = ["mon", "tue", "wed", "thu"]
+start = "09:00"                    # nothing goes before this local time
+end = "11:30"                      # or after this one ("24:00" means end of day)
+daily_cap = 20                     # the most emails in one day, follow-ups included
+pace_seconds = 60                  # one email every 60 seconds
+warmup = [5, 10, 15]               # caps for week 1, 2 and 3 after the first send; [] for none
+
+[tracking]
+enabled = false                    # read the README before turning this on
+base_url = "https://track.example.com"   # where `outreach.py track` can be reached
+port = 8025
+bind = "127.0.0.1"
+
+[campaign]
+file = "campaign.toml"

@@ -1,0 +1,35 @@
+{
+ "batch": "example-week",
+ "draft": true,
+ "posts": [
+  {
+   "publish_at": "2027-03-01T09:00",
+   "first_comment": "https://example.com/guide/cold-email",
+   "versions": {
+    "x": "Your cold email gets ignored because it is about you.\n\nOpen with one true thing about their business. Offer one free thing. End with one easy question.\n\nThe 3-line template:",
+    "linkedin": "Most cold emails get ignored for the same reason: the first line is about the sender.\n\nWhat works better is boring and specific. Read their site. Write one sentence about something real you found. Offer one useful thing for free. Ask one question they can answer in a word.\n\nNo stats, no links in the first email, plain text from your own domain.",
+    "threads": "Cold email that gets replies: one true line about their business, one free offer, one easy question. Plain text, your own domain, no links in the first one.",
+    "bluesky": "Cold email in three lines: one true thing about them, one free offer, one easy question. Plain text from your own domain."
+   }
+  },
+  {
+   "publish_at": "2027-03-03T12:30",
+   "media": [
+    {
+     "file": "renders/cold-email-short.mp4",
+     "kind": "video",
+     "id": "md_example_video"
+    }
+   ],
+   "versions": {
+    "youtube": {
+     "text": "A cold email gets a reply when its first line is about the reader. This short shows the three-line version.",
+     "title": "Cold email template that gets replies: the 3-line version",
+     "post_type": "short"
+    },
+    "tiktok": "the cold email that gets replies is three lines long",
+    "instagram": "Three lines: one true thing about them, one free offer, one easy question. Save this for your next cold email."
+   }
+  }
+ ]
+}
