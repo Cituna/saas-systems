@@ -12,6 +12,7 @@ echo "== template tests"
 npm test 2>&1 | grep -E "^ℹ (tests|pass|fail)"
 PORT=$((20000 + RANDOM % 20000))
 DATA_DIR="$T/data" STATS_KEY=selftest PORT=$PORT node server.mjs >"$T/server.log" 2>&1 & PID=$!
+disown "$PID"  # so stopping it at the end prints no job notice
 for _ in $(seq 1 50); do grep -q "checker on" "$T/server.log" 2>/dev/null && break; sleep 0.1; done
 U="http://127.0.0.1:$PORT"
 echo "== page"; curl -sf -A Mozilla/5.0 "$U/" | grep -c '<input id="site"' | xargs echo "input boxes:"
