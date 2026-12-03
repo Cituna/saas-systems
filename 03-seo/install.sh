@@ -58,7 +58,7 @@ echo "Installing the scripts' dependency (cheerio, pinned in package-lock.json).
 (cd -P "$SK/seo-check/scripts" && npm ci --omit=dev --no-audit --no-fund --update-notifier=false --loglevel=error >/dev/null)
 
 SCOPE_FLAG=""; [ "$MODE" = project ] && SCOPE_FLAG=" --scope project"
-CITUNA_SKILLS_REF=420a5ff672427e7c8d90a0dd69ddefd37d30b57e  # a reviewed commit; review before bumping
+CITUNA_SKILLS_REF=d9d3048a8d52f5c3e164b52333d248ccb7320073  # v1.1.0, reviewed; review before bumping
 cat <<EOF
 
 Installed into $DEST
