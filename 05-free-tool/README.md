@@ -4,7 +4,7 @@
 
 ## Why
 
-A blog post asks a stranger to read first and sign up later, and most leave before the signup box.
+A blog post asks a stranger to read first and sign up later.
 A one-box tool turns that around. They type something they already have (their website, their
 domain, a handle), get a useful answer in seconds, and the signup is right under the answer while
 it is still on screen. The answer is the reason to sign up, so the order does the selling.
