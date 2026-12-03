@@ -7,14 +7,17 @@ runs it end to end.
 | # | System | What it does | Cost a month |
 |---|---|---|---|
 | 01 | [Outreach](01-outreach/) | Claude researches each business and writes one true line about it. You approve every email. Plain text goes out from your own domain, one a minute. It reads replies and drafts answers. | $0 plus your email |
-| 02 | [Social posting](02-social/) | One idea, written for each network. A checker catches what a network would refuse. PostWharf queues the month in one call, as drafts first. | $15 (PostWharf) |
-| 03 | [SEO and AI search](03-seo/) | A polite crawler, 8 page checks and an agent that verifies each finding on the live page. AI-visibility tracking runs on Cituna. | $0, or $19.99 with Cituna Lite |
+| 02 | [Social posting](02-social/) | One idea, written for each network. A checker catches what a network would refuse. PostWharf queues the month in one call, as drafts first. | $15 ([PostWharf](https://postwharf.com)) |
+| 03 | [SEO and AI search](03-seo/) | A polite crawler, 8 page checks and an agent that verifies each finding on the live page. AI-visibility tracking runs on Cituna. | $0, or $19.99 with [Cituna](https://cituna.com) Lite |
 | 04 | [Short videos](04-video/) | Hook, script, claims check, storyboard, free local voice, render, review. It refuses to render an opening that breaks the attention rules. | $0 |
 | 05 | [A free tool](05-free-tool/) | A one-box checker page for your product. They type their site, get an answer in seconds, and the signup sits right under it. | $0 |
 
 With Claude Pro ($20) for the brain, all five come to **$54.99 a month plus your email**.
 
-PostWharf and Cituna are mine. Systems 02 and 03 use them. Everything else here is free and runs on your machine.
+PostWharf and Cituna are mine, and systems 02 and 03 run on them. Everything else here is free and runs on your machine.
+
+- **[PostWharf](https://postwharf.com)** queues a month of posts across 10 networks from Claude in one call. 7 days free.
+- **[Cituna](https://cituna.com)** shows who ChatGPT and the other AI engines recommend when your buyers ask. Free scan and 3-day free trial.
 
 ## Install
 
