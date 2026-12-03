@@ -36,6 +36,24 @@ def run(*args: str, expect: int = 0) -> str:
     return out
 
 
+def run_in_terminal(*args: str, answer: str = "y", expect: int = 0) -> str:
+    """Run a command the way a person does: in a real terminal, typing the answer."""
+    master, slave = os.openpty()
+    try:
+        p = subprocess.Popen([sys.executable, "outreach.py", *args], cwd=WORK, env=ENV, stdin=slave,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        os.write(master, (answer + "\n").encode())
+        out, _ = p.communicate(timeout=120)
+    finally:
+        os.close(master)
+        os.close(slave)
+    print(f"    $ outreach.py {' '.join(args)}   (in a terminal, answering {answer!r})")
+    for line in out.strip().splitlines()[:40]:
+        print("      " + line)
+    check(p.returncode == expect, f"exit code {p.returncode} (expected {expect})")
+    return out
+
+
 def check(ok, what: str) -> None:
     if not ok:
         print(f"    FAIL: {what}")
@@ -111,7 +129,7 @@ out = run("lint", expect=1)
 check("{compliment} is not a column" in out, "unknown placeholder blocked")
 check("{first_name} is blank for 1 of 3" in out, "bare placeholder some contacts lack blocked")
 check("Leftover template text" in out, "leftover template text blocked")
-run("approve", "--all", "--yes", expect=1)
+run_in_terminal("approve", "--all", expect=1)
 (WORK / "campaign.toml").write_text(good_campaign)
 out = run("lint")
 check("0 campaign error(s), 0 contact(s) blocked" in out, "the example campaign lints clean")
@@ -119,15 +137,18 @@ check("0 campaign error(s), 0 contact(s) blocked" in out, "the example campaign 
 step("approval gate: nothing sends before approval")
 out = run("send")
 check("Held 3: not approved." in out and not smtp.messages, "3 held, the sink is empty")
-run("approve", "--all", "--yes")
-check(not smtp.messages, "approve without a preview approves nobody")
+out = run("approve", "--all")
+check("Nothing to approve." in out and not smtp.messages, "approve without a preview approves nobody")
 
 step("preview, then approve")
 out = run("preview")
 check("3 previewed" in out and "Saturday sourdough" in out and "Hi there," in out,
       "every touch shown, with the line and the fallback greeting")
-out = run("approve", "--all", "--yes")
-check("Approved 3." in out, "3 approved")
+out = run("approve", "--all", expect=1)
+check("own terminal" in out, "approve refuses to run without a terminal (an agent's shell)")
+run("approve", "--all", "--yes", expect=2)
+out = run_in_terminal("approve", "--all")
+check("Approved 3." in out, "3 approved by a person at a terminal")
 
 step("send: window forced open, pace 0")
 out = run("send")

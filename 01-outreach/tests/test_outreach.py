@@ -50,6 +50,13 @@ LEADS = f"""email,first_name,company,line
 """
 
 
+class FakeTerminal(io.StringIO):
+    """stdin that says it is a terminal, with the person's typed answer queued."""
+
+    def isatty(self):
+        return True
+
+
 class Kit(unittest.TestCase):
     """A working folder with config, campaign and leads, plus local mail servers."""
 
@@ -81,6 +88,11 @@ class Kit(unittest.TestCase):
             f'[imap]\nhost = "127.0.0.1"\nport = {self.imap.port}\nsecurity = "none"\n\n'
             "[schedule]\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in s.items()) + extra)
 
+    def approve(self, *args, answer="y"):
+        """Approve the way a person does: at a terminal, typing the answer."""
+        with mock.patch.object(sys, "stdin", FakeTerminal(answer + "\n")):
+            return self.cli("approve", *args)
+
     def cli(self, *args):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
@@ -90,7 +102,7 @@ class Kit(unittest.TestCase):
     def ready(self):
         self.cli("import", str(self.dir / "leads.csv"))
         self.cli("preview")
-        code, out = self.cli("approve", "--all", "--yes")
+        code, out = self.approve("--all")
         self.assertIn("Approved 3.", out)
 
     def row(self, email):
@@ -131,7 +143,7 @@ class Lint(Kit):
         self.assertEqual(code, 1)
         self.assertIn(f"{B}: The personal line is empty", out)
         self.cli("preview")
-        code, out = self.cli("approve", "--all", "--yes")
+        code, out = self.approve("--all")
         self.assertIn(f"skip {B}: blocked by lint", out)
         self.assertIn("Approved 2.", out)
 
@@ -153,12 +165,12 @@ class ApprovalGate(Kit):
 
     def test_approve_needs_a_current_preview(self):
         self.cli("import", str(self.dir / "leads.csv"))
-        code, out = self.cli("approve", "--all", "--yes")
+        code, out = self.approve("--all")
         self.assertIn("Nothing to approve.", out)
         self.cli("preview")
         (self.dir / "leads.csv").write_text(LEADS.replace("takes deposits", "takes deposits and tips"))
         self.cli("import", str(self.dir / "leads.csv"))  # Ben's line changed after the preview
-        code, out = self.cli("approve", "--all", "--yes")
+        code, out = self.approve("--all")
         self.assertIn(f"skip {B}: not previewed since its last change", out)
         self.assertIn("Approved 2.", out)
 
@@ -169,13 +181,29 @@ class ApprovalGate(Kit):
         self.assertIn("Held 3: changed since approval", out)
         self.assertEqual(self.smtp.messages, [])
 
-    def test_approve_without_yes_refuses_off_a_terminal(self):
+    def test_approve_refuses_off_a_terminal(self):
         self.cli("import", str(self.dir / "leads.csv"))
         self.cli("preview")
         with mock.patch.object(sys, "stdin", io.StringIO()):  # not a terminal, like Claude Code's shell
             code, out = self.cli("approve", "--all")
         self.assertEqual(code, 1)
-        self.assertIn("Add --yes", out)
+        self.assertIn("own terminal", out)
+        self.assertEqual(self.row(A)["approved_hash"], "")
+
+    def test_approve_answered_no_approves_nobody(self):
+        self.cli("import", str(self.dir / "leads.csv"))
+        self.cli("preview")
+        code, out = self.approve("--all", answer="n")
+        self.assertEqual(code, 1)
+        self.assertIn("Nothing approved.", out)
+
+    def test_init_keeps_contact_data_out_of_git(self):
+        folder = self.dir / "fresh"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(outreach.main(["--dir", str(folder), "init"]), 0)
+        ignored = (folder / ".gitignore").read_text().split()
+        for name in ("outreach.db", "*.csv", "replies*.json", ".env"):
+            self.assertIn(name, ignored)
 
 
 class WindowCapPace(Kit):
@@ -347,7 +375,7 @@ class Suppression(Kit):
         self.assertIn("2 new", out)
         self.assertIn("1 suppressed", out)
         self.cli("preview")
-        self.cli("approve", "--all", "--yes")
+        self.approve("--all")
         self.cli("suppress", A)
         self.cli("send")
         self.assertEqual([m["To"] for m in self.smtp.parsed()], [C])

@@ -28,7 +28,11 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 # An existing skill or agent of the same name that this pack did not install is kept as a backup.
 place_dir() {
   local src="$1" dst="$2"
-  if [ -e "$dst" ] && [ ! -e "$dst/$MARK" ]; then mv "$dst" "$dst.bak-$STAMP"; echo "kept your existing $(basename "$dst") as $dst.bak-$STAMP"; fi
+  # Backups go outside skills/, or Claude Code would load them as second copies of the skill.
+  if [ -e "$dst" ] && [ ! -e "$dst/$MARK" ]; then
+    mkdir -p "$DEST/skill-backups"; mv "$dst" "$DEST/skill-backups/$(basename "$dst")-$STAMP"
+    echo "kept your existing $(basename "$dst") skill in $DEST/skill-backups/$(basename "$dst")-$STAMP"
+  fi
   rm -rf "$dst"; mkdir -p "$dst"
   (cd "$src" && tar --exclude=node_modules --exclude=.DS_Store -cf - .) | (cd "$dst" && tar -xf -)
   touch "$dst/$MARK"
@@ -54,6 +58,7 @@ echo "Installing the scripts' dependency (cheerio, pinned in package-lock.json).
 (cd -P "$SK/seo-check/scripts" && npm ci --omit=dev --no-audit --no-fund --update-notifier=false --loglevel=error >/dev/null)
 
 SCOPE_FLAG=""; [ "$MODE" = project ] && SCOPE_FLAG=" --scope project"
+CITUNA_SKILLS_REF=420a5ff672427e7c8d90a0dd69ddefd37d30b57e  # a reviewed commit; review before bumping
 cat <<EOF
 
 Installed into $DEST
@@ -72,6 +77,7 @@ free scan and a 3-day free trial):
   claude mcp add$SCOPE_FLAG --transport http cituna https://mcp.cituna.com/mcp
   then type /mcp in Claude Code, pick cituna, choose Authenticate.
 
-Optional, Cituna's free AI-visibility skills (cited, audit, sources, rivals, clicks; MIT):
-  mkdir -p "$SK" && curl -sL https://github.com/cituna/cituna-skills/archive/refs/heads/main.tar.gz | tar -xz -C "$SK" --strip-components=2 cituna-skills-main/skills
+Optional, Cituna's free AI-visibility skills (cited, audit, sources, rivals, clicks; MIT), pinned to
+a reviewed commit, unpacked in a temp folder, and copied without overwriting skills you already have:
+  T=\$(mktemp -d) && curl -fsSL https://github.com/Cituna/cituna-skills/archive/$CITUNA_SKILLS_REF.tar.gz | tar -xz -C "\$T" --strip-components=1 && mkdir -p "$SK" && for d in "\$T"/skills/*/; do n=\$(basename "\$d"); if [ -e "$SK/\$n" ]; then echo "kept your \$n"; else cp -R "\$d" "$SK/\$n"; fi; done; rm -rf "\$T"
 EOF

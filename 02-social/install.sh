@@ -4,9 +4,19 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEST="${CLAUDE_HOME:-$HOME/.claude}"
 [ "${1:-}" = "--project" ] && DEST="$PWD/.claude"
+MARK=".installed-by-saas-systems"
+# A same-named skill this kit did not install is moved to skill-backups, never deleted. It goes
+# outside skills/, or Claude Code would load the backup as a second skill.
+place_skill() {
+  local src="$1" dst="$2"
+  if [ -e "$dst" ] && [ ! -e "$dst/$MARK" ]; then
+    local bak="$DEST/skill-backups/$(basename "$dst")-$(date +%Y%m%d-%H%M%S)"
+    mkdir -p "$DEST/skill-backups" && mv "$dst" "$bak" && echo "kept your existing $(basename "$dst") skill in $bak"
+  fi
+  rm -rf "$dst"; cp -R "$src" "$dst"; touch "$dst/$MARK"
+}
 mkdir -p "$DEST/skills"
-rm -rf "$DEST/skills/social-posting"
-cp -R "$HERE/skill/social-posting" "$DEST/skills/social-posting"
+place_skill "$HERE/skill/social-posting" "$DEST/skills/social-posting"
 echo "Installed: $DEST/skills/social-posting"
 cat <<'MSG'
 

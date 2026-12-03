@@ -23,7 +23,8 @@ for (let i = 0; i < 12 && !host; i++) {
   const files = ["astro.config.mjs", "astro.config.ts", "hugo.toml", "config.toml", "hugo.yaml", "_config.yml", "docusaurus.config.js", "docusaurus.config.ts", "gatsby-config.js", "gatsby-config.ts", ".env.production", ".env", "next.config.js", "next.config.mjs"];
   for (const f of files) {
     const t = read(f); if (!t) continue;
-    const m = t.match(/(?:site|baseURL|baseurl|url|siteUrl|SITE_URL|NEXT_PUBLIC_SITE_URL)\s*[:=]\s*["']?(https?:\/\/[a-z0-9.-]+\.[a-z]{2,})/i);
+    // Anchored, so DATABASE_URL= or REDIS_URL= in an .env file never passes for the site.
+    const m = t.match(/(?:^|[\s{,;(])(?:export\s+)?(?:site|baseURL|baseurl|url|siteUrl|SITE_URL|NEXT_PUBLIC_SITE_URL)\s*[:=]\s*["']?(https?:\/\/[a-z0-9.-]+\.[a-z]{2,})/im);
     const h = m && hostOf(m[1]); if (h && !IGNORE.test(h)) { host = h; how = `${f} in ${dir}`; break; }
   }
   if (host || fs.existsSync(path.join(dir, ".git"))) break;

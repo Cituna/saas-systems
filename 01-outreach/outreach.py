@@ -912,6 +912,11 @@ def cmd_init(args) -> int:
         else:
             raise Fail(f"{src} is not next to outreach.py. Copy the whole kit folder.")
     Ctx(folder, need_config=False).db.close()
+    # The database, lead lists and reply exports hold other people's addresses: keep them out of git.
+    ignore = folder / ".gitignore"
+    if not ignore.exists():
+        ignore.write_text("outreach.db\noutreach.db-*\n*.csv\nreplies*.json\n.env\n")
+        print("created .gitignore (keeps the database, lead lists and replies out of git)")
     print("created outreach.db\nNext: edit outreach.toml, export SMTP_PASSWORD and IMAP_PASSWORD, "
           "then run `python3 outreach.py doctor`.")
     return 0
@@ -1019,12 +1024,15 @@ def cmd_approve(ctx: Ctx, args) -> int:
         print("Nothing to approve.")
         return 0
     print("Approving the full sequence for:\n  " + "\n  ".join(r["email"] for r, _ in ready))
-    if not args.yes:
-        if not sys.stdin.isatty():
-            raise Fail("Add --yes to confirm. Only do that when the person approving has read the preview.")
-        if input("Approve these? [y/N] ").strip().lower() not in ("y", "yes"):
-            print("Nothing approved.")
-            return 1
+    # Approval is a person at a terminal. An agent's shell has none, so a website or a reply that
+    # talks Claude into approving still cannot release a send.
+    if not sys.stdin.isatty():
+        raise Fail("Approve in your own terminal, from this folder: python3 outreach.py approve "
+                   + ("--all" if args.all else " ".join(f"--contact {c}" for c in args.contact))
+                   + ". It asks you to confirm and does not run from an agent's shell.")
+    if input("Approve these? [y/N] ").strip().lower() not in ("y", "yes"):
+        print("Nothing approved.")
+        return 1
     ctx.db.executemany("UPDATE contacts SET approved_hash=?, approved_at=? WHERE id=?",
                        [(h, iso(now()), r["id"]) for r, h in ready])
     ctx.db.commit()
@@ -1183,7 +1191,6 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("approve", help="approve previewed contacts; nothing sends without this")
     sp.add_argument("--contact", action="append", metavar="EMAIL")
     sp.add_argument("--all", action="store_true")
-    sp.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
     sp = sub.add_parser("send", help="send what is due, approved and inside the window")
     sp.add_argument("--dry-run", action="store_true")
     sp.add_argument("--no-sync", action="store_true", help="send follow-ups without reading the inbox first")

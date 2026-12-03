@@ -12,6 +12,11 @@ export function startFixture() {
     '/hop': null,
   };
   const server = http.createServer((req, res) => {
+    if (req.url === '/hostile') {
+      // Unclosed tags, a giant tag and blank lines: what made the old regexes run for a minute.
+      res.writeHead(200, { 'content-type': 'text/html' });
+      return res.end('<title>x' + '<script>'.repeat(40_000) + '<'.repeat(200_000) + `<meta name=${'a'.repeat(200_000)}` + ' \n'.repeat(300_000));
+    }
     if (req.url === '/hop') { res.writeHead(302, { location: 'http://169.254.169.254/latest/meta-data/' }); return res.end(); }
     const p = pages[req.url];
     if (!p) { res.writeHead(404); return res.end('nope'); }

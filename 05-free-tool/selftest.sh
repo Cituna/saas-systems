@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs into an empty temp HOME, copies the template into an empty project, runs its tests,
-# then starts the server and checks a live public site, a private address, and a signup.
+# then starts the server and checks a live public site, private addresses, and a signup.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 T="$(mktemp -d)"; PID=""
@@ -18,8 +18,10 @@ U="http://127.0.0.1:$PORT"
 echo "== page"; curl -sf -A Mozilla/5.0 "$U/" | grep -c '<input id="site"' | xargs echo "input boxes:"
 echo "== live check of example.com"
 curl -sf "$U/api/check?url=example.com" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(!r.score)throw new Error(s);console.log(r.host, r.score.passed+"/"+r.score.total, r.checks.map(c=>c.id+":"+c.status).join(" "))})'
-echo "== private address refused"
-curl -s "$U/api/check?url=http://169.254.169.254/latest/meta-data/" | grep -q "private" && echo "refused: 169.254.169.254"
+echo "== private addresses refused, including IPv4-mapped IPv6 spellings"
+for bad in "http://169.254.169.254/latest/meta-data/" "http://[::ffff:a9fe:a9fe]/latest/meta-data/" "http://[::ffff:7f00:1]/" "http://[::ffff:127.0.0.1]/"; do
+  if curl -s -G "$U/api/check" --data-urlencode "url=$bad" | grep -q "private"; then echo "refused: $bad"; else echo "NOT REFUSED: $bad"; exit 1; fi
+done
 echo "== signup"
 curl -sf -X POST "$U/api/signup" -d '{"email":"test@example.com","site":"https://example.com/","score":"4/10"}' >/dev/null
 tail -1 "$T/data/signups.csv"

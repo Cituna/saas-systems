@@ -38,18 +38,41 @@ say "Python venv (.venv) with kokoro-onnx and soundfile"
 
 say "Kokoro model files in $KOKORO_DIR"
 mkdir -p "$KOKORO_DIR"
+# SHA-256 recorded on 2026-12-04. The .onnx also matches its upstream (taylorchu/kokoro-onnx v0.2.0).
+# A file that does not match is never used: a swapped release asset stops the install here.
+want_sha() {
+  case "$1" in
+    kokoro-v1.0.onnx) echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5" ;;
+    voices-v1.0.bin) echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d" ;;
+  esac
+}
+sha_of() { if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
   if [ -s "$KOKORO_DIR/$f" ]; then
-    echo "have $f"
+    [ "$(sha_of "$KOKORO_DIR/$f")" = "$(want_sha "$f")" ] \
+      || { echo "$KOKORO_DIR/$f is not the expected file (SHA-256 differs). Delete it and run install.sh again." >&2; exit 1; }
+    echo "have $f (checksum ok)"
   else
     echo "downloading $f"
     curl -L --fail --progress-bar -o "$KOKORO_DIR/$f.part" "$RELEASE/$f"
+    if [ "$(sha_of "$KOKORO_DIR/$f.part")" != "$(want_sha "$f")" ]; then
+      rm -f "$KOKORO_DIR/$f.part"
+      echo "The download of $f does not match its recorded SHA-256, so it was deleted. Nothing was installed." >&2
+      exit 1
+    fi
     mv "$KOKORO_DIR/$f.part" "$KOKORO_DIR/$f"
+    echo "checksum ok"
   fi
 done
 
 say "Claude Code skill in $SKILLS/short-video"
+# A same-named skill this kit did not install is moved to skill-backups (outside skills/), never deleted.
+if [ -e "$SKILLS/short-video" ] && [ ! -e "$SKILLS/short-video/.installed-by-saas-systems" ]; then
+  BAK="$(dirname "$SKILLS")/skill-backups/short-video-$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$(dirname "$BAK")" && mv "$SKILLS/short-video" "$BAK" && echo "kept your existing short-video skill in $BAK"
+fi
 mkdir -p "$SKILLS/short-video"
+touch "$SKILLS/short-video/.installed-by-saas-systems"
 # The skill names this folder, so Claude can run the pipeline from any project.
 PIPELINE_DIR="$HERE" "$PYTHON" -c 'import os,sys; t=open(sys.argv[1]).read(); open(sys.argv[2],"w").write(t.replace("{{PIPELINE_DIR}}", os.environ["PIPELINE_DIR"]))' \
   "$HERE/skill/short-video/SKILL.md" "$SKILLS/short-video/SKILL.md"

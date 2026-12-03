@@ -1,5 +1,5 @@
 // One-box checker: a page with one input, an answer in seconds, and the signup right after it.
-// No dependencies. Run: node server.mjs   (PORT, DATA_DIR, SIGNUP_WEBHOOK, STATS_KEY are optional)
+// No dependencies. Run: node server.mjs   (PORT, HOST, DATA_DIR, SIGNUP_WEBHOOK, STATS_KEY, TRUST_PROXY are optional)
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -26,6 +26,14 @@ function limited(ip, max = Number(process.env.CHECKS_PER_MINUTE || 10)) {
   hits.set(ip, recent);
   return recent.length > max;
 }
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, times] of hits) if (!times.some((t) => now - t < 60_000)) hits.delete(ip);
+}, 60_000).unref();
+
+// Behind one proxy, the last X-Forwarded-For entry is the one your proxy added. The first is
+// whatever the client sent, so trusting it lets anyone pick a new IP per request.
+const clientIp = (req) => (process.env.TRUST_PROXY === '1' && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress;
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 const send = (res, status, body, type = 'application/json') => {
@@ -44,7 +52,7 @@ function readBody(req, limit = 10_000) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://local');
-  const ip = (process.env.TRUST_PROXY === '1' && req.headers['x-forwarded-for']?.split(',')[0].trim()) || req.socket.remoteAddress;
+  const ip = clientIp(req);
   try {
     if (req.method === 'GET' && url.pathname === '/api/check') {
       if (limited(ip)) return send(res, 429, { error: 'Too many checks. Try again in a minute.' });
@@ -71,7 +79,8 @@ const server = http.createServer(async (req, res) => {
         fetch(process.env.SIGNUP_WEBHOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, site, score }) })
           .catch((e) => console.error('webhook failed:', e.message));
       }
-      const next = CONFIG.cta?.url ? `${CONFIG.cta.url}${CONFIG.cta.url.includes('?') ? '&' : '?'}site=${encodeURIComponent(site)}&email=${encodeURIComponent(email)}` : '';
+      // The email stays out of the URL, where it would land in logs, history and analytics.
+      const next = CONFIG.cta?.url ? `${CONFIG.cta.url}${CONFIG.cta.url.includes('?') ? '&' : '?'}site=${encodeURIComponent(site)}` : '';
       return send(res, 200, { ok: true, next });
     }
     if (req.method === 'GET' && url.pathname === '/api/stats') {
@@ -97,4 +106,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 8787);
-server.listen(port, () => console.log(`checker on http://localhost:${port}`));
+const host = process.env.HOST || '127.0.0.1'; // local only unless you say otherwise (the Dockerfile does)
+server.listen(port, host, () => console.log(`checker on http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`));

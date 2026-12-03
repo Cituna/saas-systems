@@ -32,7 +32,7 @@ Your own email account on your own domain (any provider with SMTP and IMAP), plu
    ```
 3. **Doctor.** `python3 outreach.py doctor` checks the config, logs in to SMTP and IMAP, and looks up your SPF and DMARC records with `dig`. Fix every FAIL.
 4. **Import.** Build a CSV like `leads.example.csv` (or ask Claude to), then `python3 outreach.py import leads.csv`.
-5. **The first send.** Ask Claude to "run the outreach skill". It researches each site and writes `line`, you check the lines, then `lint`, `preview`, you approve, and `send`.
+5. **The first send.** Ask Claude to "run the outreach skill". It researches each site and writes `line`, you check the lines, then `lint`, `preview`, you approve in your own terminal, and `send`.
 
 Needs Python 3.11 or newer (for `tomllib`).
 
@@ -53,7 +53,7 @@ Needs Python 3.11 or newer (for `tomllib`).
 | `import leads.csv` | Adds contacts; updates ones not yet mailed. Needs an `email` column |
 | `lint` | Checks copy and leads. Exit code 1 when something is blocked |
 | `preview [--contact EMAIL]` | Shows each contact's full sequence exactly as they will read it |
-| `approve --all` or `--contact EMAIL` | Approves previewed contacts. Asks to confirm, or takes `--yes` |
+| `approve --all` or `--contact EMAIL` | Approves previewed contacts. Runs only in your own terminal and asks you to confirm, so Claude cannot approve for you |
 | `send [--dry-run] [--no-sync]` | Sends what is due, approved and inside the window. Reads the inbox before follow-ups unless `--no-sync` |
 | `sync` | Reads new mail over IMAP; marks replies, bounces, auto-replies, opt-outs |
 | `replies [--export [FILE]] [--api]` | Lists replies, writes them to JSON for Claude, or reads them with the API |
@@ -112,6 +112,7 @@ Before handing an email to SMTP, `send` writes a row for that contact and touch,
 - Some providers do not copy mail sent over SMTP into your Sent folder. Your sent emails are always in `outreach.db`.
 - Reply matching is good, not perfect. A reply from a new address with no thread headers is missed; check your inbox too.
 - Run `send` yourself, from cron or from Claude. It does not run in the background on its own.
+- The terminal check on `approve` stops Claude from approving because a website or a reply told it to. It is not a lock against someone who already controls your computer.
 
 ## Test it
 

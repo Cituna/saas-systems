@@ -27,6 +27,7 @@ test('page, check, signup and stats work end to end', async () => {
     assert.equal(bad.status, 400);
     const ok = await fetch(url + '/api/signup', { method: 'POST', body: JSON.stringify({ email: 'Ana@Example.com', site: '=HYPERLINK("x")', score: '7/10' }) }).then((r) => r.json());
     assert.equal(ok.ok, true);
+    assert.doesNotMatch(ok.next, /ana@example\.com|email=/i);
     const rows = fs.readFileSync(path.join(data, 'signups.csv'), 'utf8').trim().split('\n');
     assert.equal(rows.length, 2);
     assert.match(rows[1], /"ana@example.com","'=HYPERLINK/);
@@ -37,5 +38,24 @@ test('page, check, signup and stats work end to end', async () => {
   } finally {
     app.kill();
     site.close();
+  }
+});
+
+test('behind a proxy, a client cannot dodge the rate limit by rewriting X-Forwarded-For', async () => {
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'checker-'));
+  const port = 20000 + Math.floor(Math.random() * 20000);
+  const app = spawn(process.execPath, ['server.mjs'], {
+    cwd: ROOT, env: { ...process.env, PORT: String(port), DATA_DIR: data, TRUST_PROXY: '1', CHECKS_PER_MINUTE: '2' },
+  });
+  try {
+    await new Promise((resolve) => app.stdout.on('data', (d) => String(d).includes('checker on') && resolve()));
+    const codes = [];
+    for (let i = 1; i <= 3; i++) {
+      const r = await fetch(`http://127.0.0.1:${port}/api/check?url=`, { headers: { 'x-forwarded-for': `10.0.0.${i}, 203.0.113.7` } });
+      codes.push(r.status);
+    }
+    assert.deepEqual(codes, [400, 400, 429]);
+  } finally {
+    app.kill();
   }
 });

@@ -4,7 +4,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGETS=("$@"); [ ${#TARGETS[@]} -eq 0 ] && TARGETS=(cituna.com htmx.org)
+TARGETS=("$@"); [ ${#TARGETS[@]} -eq 0 ] && TARGETS=(htmx.org)  # pass your own sites to test them
 SAMPLE="${SAMPLE:-15}"
 CHECKS="meta headings images canonical duplication structure sitemap links"
 AGENTS="seo-check-meta seo-check-headings seo-check-images seo-check-canonical seo-check-duplication seo-check-structure seo-check-sitemap seo-check-links seo-competitor-compare seo-backlink-finder"

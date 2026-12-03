@@ -33,7 +33,7 @@ cp -R TEMPLATE ./free-check && cd free-check && npm test
 - `config.json`: the product name, the headline in the visitor's own words (their problem, not
   your feature), one sentence under it, the button text, and the signup line (`cta.text`,
   `cta.button`). Set `cta.url` to the product's signup page: the visitor arrives there with
-  `?site=...&email=...` filled in.
+  `?site=...` filled in. The email never goes in a URL; it is in `signups.csv` and the webhook.
 - Write the same headline and sentence into `public/index.html` (`<title>`, `<meta name="description">`,
   the `<h1>` and `.sub`), so search engines and AI crawlers see them without running JavaScript.
 - `lib/checks.mjs`: replace or extend `runChecks`. Each check returns
@@ -56,8 +56,10 @@ cannot be reached. Every result needs a detail and, when it is not a pass, a fix
 ## 4 · Ship it where the visitors already are
 
 - It runs anywhere Node 20+ runs, and there is a Dockerfile. Set `DATA_DIR` to a persistent volume
-  (signups go to `signups.csv` there), `STATS_KEY` to a secret, `TRUST_PROXY=1` behind a proxy, and
-  `SIGNUP_WEBHOOK` to send each signup to your CRM or email tool.
+  (signups go to `signups.csv` there), `STATS_KEY` to a secret, `TRUST_PROXY=1` only when exactly one
+  proxy sits in front, and `SIGNUP_WEBHOOK` to send each signup to your CRM or email tool.
+- The server listens on 127.0.0.1 unless `HOST` says otherwise. The Dockerfile sets `HOST=0.0.0.0`;
+  outside Docker, put it behind your proxy rather than opening the port.
 - Put it on the product's own domain (`/tools/<name>` or a subdomain) and link it from the home page
   and the navigation. That is where both the visitors and the search credit go.
 - Do not deploy, buy a domain or change DNS without the user's go-ahead.

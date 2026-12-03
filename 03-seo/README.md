@@ -83,8 +83,9 @@ agents, and writes `CHECKS-<date>.md`: the confirmed work list (P1 first, each w
 source and the Google page it rests on), decisions for you, false positives with the reason,
 competitor topic gaps and backlink prospects.
 
-`bash selftest.sh` installs into an empty temporary home and runs the whole free part against two
-live sites, asserting every output.
+`bash selftest.sh` installs into an empty temporary home and runs the whole free part against a
+public example site (htmx.org, 15 pages, one every 2 seconds), asserting every output.
+`bash selftest.sh yoursite.com` runs it against your own site instead.
 
 ## Honest limits
 

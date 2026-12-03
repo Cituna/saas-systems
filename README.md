@@ -28,6 +28,8 @@ git clone https://github.com/Cituna/saas-systems && cd saas-systems
 ./install.sh --project  # or into ./.claude of the folder you run it from
 ```
 
+If you already have a skill with the same name, it is moved to `~/.claude/skill-backups`, never deleted.
+
 Each system's README has its own setup (an email account for 01, a PostWharf key for 02, Node and Python
 for 04) and the exact prompt to start with.
 

@@ -16,8 +16,8 @@ find the cause at the source, and return the JSON it specifies. You never edit f
 
 - **R2 is the most expensive defect in the standard.** The canonical, every internal href and the
   server's redirects must agree on one host shape and one path shape. The JSON's `extra.form` gives
-  the site form read from the canonicals. Confirm it live: `curl -sI <url-with-slash>` and
-  `curl -sI <url-without>` for two pages. Which one 301s to which?
+  the site form read from the canonicals. Confirm it live: `curl -sI '<url-with-slash>'` and
+  `curl -sI '<url-without>'` for two pages. Which one 301s to which?
 - **The fix order is fixed:** normalise the link emitter (find the Link component or href builder:
   `grep -rn 'href=' --include='*.js' --include='*.jsx' --include='*.ts' --include='*.tsx' --include='*.astro' --include='*.html'`),
   301 the losing form, and on Next.js pin `trailingSlash` in next.config. **Never rewrite canonicals

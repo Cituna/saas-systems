@@ -20,7 +20,8 @@ it is still on screen. The answer is the reason to sign up, so the order does th
     ChatGPT, Claude, Perplexity, Google and Bing, plus readability without JavaScript, title,
     description, H1, canonical, schema and sitemap;
   - every fetch of a typed URL guarded against SSRF: private, loopback and cloud-metadata addresses
-    are refused, at DNS lookup and on every redirect;
+    are refused in every spelling (IPv4-mapped IPv6 included), at DNS lookup and on every redirect;
+  - each fetch capped at 1.5 MB and 15 seconds, and parsing that stays fast on hostile pages;
   - signups saved to `signups.csv`, with an optional webhook to your CRM;
   - a per-IP rate limit;
   - a visits, checks and signups counter at `/api/stats`, so you know whether it works.
@@ -66,3 +67,5 @@ is refused, and records a signup.
   your analytics.
 - The example check reads the HTML your server sends. It does not run JavaScript.
 - Signups land in a CSV file unless you set `SIGNUP_WEBHOOK`. Back up `DATA_DIR`.
+- The server listens on 127.0.0.1 unless you set `HOST` (the Dockerfile sets `0.0.0.0`). Set
+  `TRUST_PROXY=1` only when exactly one proxy sits in front of it.
